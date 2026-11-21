@@ -115,7 +115,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 h4 { font-size: 0.98rem; font-weight: 700; }
 p { margin: 0 0 1em; }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 code {
   font-family: var(--font-mono);
   font-size: 0.86em;
@@ -387,6 +387,10 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
   background: transparent;
 }
 .empty .empty-title { font-family: var(--font-hand); font-size: 1.42rem; font-weight: 500; color: var(--ink-soft); margin-bottom: 4px; }
+/* dashboard history cards: keep the pre-data state present but quiet,
+   so three empties in a row do not become a wall of boxes */
+.dashboard .empty { padding: 20px 18px; }
+.dashboard .empty .empty-title { font-size: 1.24rem; }
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
 .tab {
@@ -415,6 +419,16 @@ table.data tr:last-child td { border-bottom: none; }
 .lesson-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
 
 /* quiz */
+/* the whole-card Practice pick needs a visible affordance, not just a cursor change */
+.mode-choice { cursor: pointer; text-align: left; transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+.mode-choice:hover { border-color: var(--accent); box-shadow: var(--shadow); background: var(--bg-hover); }
+.mode-choice:focus-visible { outline-offset: 3px; }
+.mode-choice .mode-go {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  color: var(--accent-strong); font-weight: 750; font-size: 0.88rem;
+}
+[data-theme="dark"] .mode-choice .mode-go { color: var(--accent); }
+.mode-choice:hover .mode-go { text-decoration: underline; }
 .quiz-option {
   display: flex; gap: 12px; align-items: flex-start;
   width: 100%; text-align: left;

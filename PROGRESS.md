@@ -3,6 +3,38 @@
 Working state for AI sessions and contributors. Update after each milestone.
 Design contract: DESIGN.md (paper/ink/blue workbook system, MedBrewery-family language).
 
+## Completed (release 1.7.2 "mobile ergonomics + action hierarchy polish" - 2026-11-21)
+
+Design polish pass within the DESIGN.md contract (no identity change). Full audit
+first: 32 screenshots per theme at 1440px and 375px, plus a computed contrast audit
+of 26 token pairs (all >= 4.5:1, both themes - no contrast fixes needed).
+
+- **Boundary playground on mobile**: the number line SVG scaled to ~5px text with
+  colliding tick labels at 375px. It now keeps a 540px drawing width inside an
+  internal-scroll wrapper (same contract as code blocks), with a Caveat scroll hint
+  shown only where scrolling applies; the stepper (- input +) is an unbreakable
+  group so controls no longer tear across lines.
+- **Review ratings on narrow screens**: the 4 rating buttons wrap as a balanced
+  2x2 grid instead of a 3+1 orphan (>=640px keeps the single row).
+- **Lesson footer hierarchy**: "Mark lesson complete" is the only primary CTA;
+  next-lesson/finish navigation demoted to the standard outline button (per
+  DESIGN.md "prev/next as clear buttons").
+- **Quiz mode chooser**: the Practice pick is a real button-card with a visible
+  "Start practice ->" affordance and hover state (it previously looked like a
+  passive panel while Assessment had two buttons).
+- **Quizzes hub priority**: only the goal's next module carries the primary
+  "Start" + an "Up next" chip, mirroring the modules catalog; other modules keep
+  outline CTAs. Accessible names unchanged (tests still match /^Start$/).
+- **Copy**: module page eyebrow "Module A of F" -> "Module A of 6".
+- **Craft details**: link underlines get offset/thickness; inputs get an ink-blue
+  caret; dashboard empty states tightened so the fresh-learner page is not a wall
+  of boxes.
+- Verified: vitest 71/71, tsc clean, vite build ok, Playwright 9 passed/1 skipped;
+  before/after screenshots reviewed at 1440 + 375 (dashboard, lesson, quiz chooser,
+  quizzes hub, review, module page, both themes). Impeccable mechanical detector:
+  5 findings, all pre-existing incumbent patterns (callout/codeblock left rules,
+  DESIGN.md-pinned graph paper) - kept deliberately.
+
 ## Completed (release 1.7.1 "matcher progress persists + dark hand-note" - 2026-11-17)
 
 - **Glossary Match progress now survives navigation and reloads**: the round,

@@ -6,9 +6,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { moduleById, modules } from "../content";
 import type { QuizQuestion } from "../types/content";
 import { useStore } from "../state/store";
+import { nextLesson } from "../state/selectors";
 import { gradeAnswer, topicBreakdown } from "../lib/grading";
 import { shuffled } from "../lib/shuffle";
 import { hashString } from "../lib/dates";
@@ -18,6 +20,8 @@ type Mode = "practice" | "assessment";
 
 export function QuizzesHub() {
   const { state } = useStore();
+  // the goal's next module gets the one primary CTA, mirroring the catalog's "Up next"
+  const recommended = nextLesson(state)?.module.id;
   return (
     <div className="fade-in">
       <div className="page-head">
@@ -31,6 +35,7 @@ export function QuizzesHub() {
       {modules.map((m) => {
         const sessions = state.quizSessions.filter((s) => s.moduleId === m.id);
         const best = sessions.length ? Math.max(...sessions.map((s) => (s.total ? Math.round((s.score / s.total) * 100) : 0))) : null;
+        const suggested = m.id === recommended;
         return (
           <div className="card" key={m.id} style={{ marginBottom: 12 }}>
             <div className="row between">
@@ -39,8 +44,9 @@ export function QuizzesHub() {
                 <span className="muted small">{m.quiz.length} questions - recall, comparison, and scenario</span>
               </div>
               <div className="row">
+                {suggested && <span className="chip chip-accent">Up next</span>}
                 {best !== null && <span className="chip chip-ok">best {best}%</span>}
-                <Link className="btn btn-primary" to={`/modules/${m.id}/quiz`}>
+                <Link className={suggested ? "btn btn-primary" : "btn"} to={`/modules/${m.id}/quiz`}>
                   {sessions.length ? "Retake" : "Start"}
                 </Link>
               </div>
@@ -74,11 +80,14 @@ export function QuizPage() {
         <div className="card">
           <h2>Choose a mode</h2>
           <div className="grid2" style={{ margin: "12px 0" }}>
-            <button type="button" className="card tight pad-sm" style={{ textAlign: "left", cursor: "pointer" }} onClick={() => setMode("practice")}>
+            <button type="button" className="card tight pad-sm mode-choice" style={{ textAlign: "left" }} onClick={() => setMode("practice")}>
               <h3>Practice</h3>
               <p className="muted small" style={{ margin: 0 }}>
                 Feedback immediately after each answer: why the correct answer is correct and why each distractor is wrong.
               </p>
+              <span className="mode-go">
+                Start practice <ArrowRight size={15} aria-hidden />
+              </span>
             </button>
             <div className="card tight pad-sm">
               <h3>Assessment</h3>

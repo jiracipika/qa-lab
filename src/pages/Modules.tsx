@@ -72,7 +72,7 @@ export function ModulePage() {
         <Link to="/modules">Modules</Link> / Module {mod.letter}
       </div>
       <div className="page-head">
-        <div className="eyebrow">Module {mod.letter} of {modules[modules.length - 1].letter}</div>
+        <div className="eyebrow">Module {mod.letter} of {modules.length}</div>
         <h1>
           {mod.title}
         </h1>

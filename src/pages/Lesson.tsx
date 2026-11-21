@@ -186,11 +186,11 @@ export function LessonPage() {
             {bookmarked ? "★ Bookmarked" : "☆ Bookmark"}
           </button>
           {next ? (
-            <Link className="btn btn-primary" to={`/modules/${mod.id}/lessons/${next.id}`}>
+            <Link className="btn" to={`/modules/${mod.id}/lessons/${next.id}`}>
               {next.title} <ArrowRight size={15} aria-hidden />
             </Link>
           ) : (
-            <Link className="btn btn-primary" to={`/modules/${mod.id}/quiz`}>
+            <Link className="btn" to={`/modules/${mod.id}/quiz`}>
               Finish with the quiz <ArrowRight size={15} aria-hidden />
             </Link>
           )}
