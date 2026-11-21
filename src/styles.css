@@ -318,6 +318,7 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 9px 12px;
+  caret-color: var(--accent);
 }
 .textarea { min-height: 90px; resize: vertical; }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline-offset: 0; }
@@ -488,6 +489,11 @@ table.data tr:last-child td { border-bottom: none; }
 .flashface .face-hint { margin-top: auto; color: var(--muted); font-size: 0.8rem; }
 .rating-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .rating-row .btn { flex: 1; min-width: 100px; justify-content: center; }
+/* narrow screens: a balanced 2x2 instead of a 3+1 orphan */
+@media (max-width: 640px) {
+  .rating-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .rating-row .btn { min-width: 0; }
+}
 
 /* diagrams - drawn on graph paper */
 .diagram-frame {
@@ -811,7 +817,16 @@ table.data tr:last-child td { border-bottom: none; }
 
 /* boundary range playground */
 .rangelab { border: 1.5px solid var(--border-strong); border-radius: var(--sketch-radius); padding: 20px 22px; background-color: var(--bg-raised); background-image: linear-gradient(var(--graph-line) 1px, transparent 1px), linear-gradient(90deg, var(--graph-line) 1px, transparent 1px); background-size: 22px 22px; }
-.rangelab-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rangelab-controls { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+/* the stepper (- input +) is one unbreakable group so it never tears across lines */
+.rangelab-stepper { display: inline-flex; align-items: center; gap: 10px; }
+/* the number line keeps a legible drawing width and scrolls on narrow screens,
+   the same internal-scroll contract as code blocks */
+.rangelab-linebox { overflow-x: auto; margin: 12px 0 2px; }
+.rangelab-line { display: block; width: 100%; min-width: 540px; height: auto; font-family: var(--font-sans); }
+/* the scroll hint only exists where the line actually scrolls */
+.rangelab-scrollnote { display: none; font-size: 1.02rem; }
+@media (max-width: 700px) { .rangelab-scrollnote { display: block; } }
 .rangelab-input { width: 110px; text-align: center; font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; }
 .rangelab-step { width: 42px; height: 42px; padding: 0; justify-content: center; font-size: 1.2rem; line-height: 1; }
 .rangelab-verdict { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; min-height: 1.6em; flex-wrap: wrap; }

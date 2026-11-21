@@ -124,20 +124,22 @@ export function RangeLab({ spec = AGE_SPEC }: { spec?: BoundarySpec }) {
     <div className="rangelab">
       <div className="rangelab-controls">
         <span style={{ fontWeight: 650 }}>{spec.name}: enter a value</span>
-        <button type="button" className="btn btn-sm rangelab-step" aria-label="Decrease value by one" onClick={() => clampStep(-spec.step)}>
-          <Minus size={16} aria-hidden />
-        </button>
-        <input
-          className="input rangelab-input"
-          type="number"
-          inputMode="numeric"
-          aria-label={`${spec.name} value to check, ${spec.rule}`}
-          value={raw}
-          onChange={(e) => setRaw(e.target.value)}
-        />
-        <button type="button" className="btn btn-sm rangelab-step" aria-label="Increase value by one" onClick={() => clampStep(spec.step)}>
-          <Plus size={16} aria-hidden />
-        </button>
+        <span className="rangelab-stepper">
+          <button type="button" className="btn btn-sm rangelab-step" aria-label="Decrease value by one" onClick={() => clampStep(-spec.step)}>
+            <Minus size={16} aria-hidden />
+          </button>
+          <input
+            className="input rangelab-input"
+            type="number"
+            inputMode="numeric"
+            aria-label={`${spec.name} value to check, ${spec.rule}`}
+            value={raw}
+            onChange={(e) => setRaw(e.target.value)}
+          />
+          <button type="button" className="btn btn-sm rangelab-step" aria-label="Increase value by one" onClick={() => clampStep(spec.step)}>
+            <Plus size={16} aria-hidden />
+          </button>
+        </span>
         <span className="muted small">field {spec.rule}</span>
       </div>
 
@@ -154,7 +156,14 @@ export function RangeLab({ spec = AGE_SPEC }: { spec?: BoundarySpec }) {
         )}
       </div>
 
-      {cls && <RangeLine spec={spec} value={parsed} cls={cls} />}
+      {cls && (
+        <div className="rangelab-linebox">
+          <RangeLine spec={spec} value={parsed} cls={cls} />
+          <span className="hand-note rangelab-scrollnote" aria-hidden>
+            drag the line to see both ends
+          </span>
+        </div>
+      )}
 
       <div className="rangelab-jumps" aria-label="Jump to interesting values">
         <span className="muted small">Probe:</span>
