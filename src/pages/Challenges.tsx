@@ -28,7 +28,7 @@ export function ChallengesList() {
           <div className="card" key={c.id} style={{ marginBottom: 12 }}>
             <div className="row between">
               <div>
-                <Link to={`/challenges/${c.id}`} style={{ fontWeight: 650, fontSize: "1.05rem" }}>
+                <Link to={`/challenges/${c.id}`} className="title-link" style={{ fontWeight: 650, fontSize: "1.05rem" }}>
                   {c.title}
                 </Link>
                 <div className="small muted" style={{ marginTop: 2 }}>

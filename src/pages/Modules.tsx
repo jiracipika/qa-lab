@@ -152,7 +152,7 @@ export function ModulePage() {
             return (
               <li key={c.id} style={{ borderBottom: "1px solid var(--border)", padding: "10px 0" }}>
                 <div className="row between">
-                  <Link to={`/challenges/${c.id}`} style={{ fontWeight: 600 }}>
+                  <Link to={`/challenges/${c.id}`} className="title-link" style={{ fontWeight: 600 }}>
                     {c.title}
                   </Link>
                   <span className="row">

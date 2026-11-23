@@ -53,13 +53,18 @@ export function GlossaryPage() {
                     {g.seeAlso && g.seeAlso.length > 0 && (
                       <p className="small muted" style={{ margin: "6px 0 0" }}>
                         See also:{" "}
-                        {g.seeAlso.map((id) => {
+                        {g.seeAlso.map((id, index) => {
                           const other = glossary.find((x) => x.id === id);
-                          return other ? (
-                            <a key={id} href={`#/glossary?term=${id}`} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}>
-                              {other.term}
-                            </a>
-                          ) : null;
+                          // The terms were rendered back to back and read as one word.
+                          if (!other) return null;
+                          return (
+                            <span key={id}>
+                              {index > 0 && ", "}
+                              <a href={`#/glossary?term=${id}`} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}>
+                                {other.term}
+                              </a>
+                            </span>
+                          );
                         })}
                       </p>
                     )}

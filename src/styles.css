@@ -173,7 +173,7 @@ code {
 .navigation { display: flex; flex: 1; flex-direction: column; gap: 19px; margin-top: 30px; }
 .nav-group { display: grid; gap: 3px; }
 .nav-section {
-  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
   color: var(--muted); padding: 0 11px 5px; font-weight: 750;
 }
 .nav-link {
@@ -192,11 +192,11 @@ code {
 .nav-link.active .nav-ico { color: var(--accent); }
 .nav-count {
   min-width: 22px; margin-left: auto; padding: 1px 4px; border-radius: 6px;
-  font-size: 0.74rem; text-align: center; background: var(--bg-raised); color: var(--accent-strong);
+  font-size: 0.75rem; text-align: center; background: var(--bg-raised); color: var(--accent-strong);
 }
 .sidebar-footer {
   display: flex; align-items: center; gap: 8px; margin-top: auto;
-  padding: 16px 7px 0; font-size: 0.73rem; line-height: 1.45; color: var(--muted);
+  padding: 16px 7px 0; font-size: 0.75rem; line-height: 1.45; color: var(--muted);
   border-top: 1px solid var(--border);
 }
 .sidebar-footer svg { flex: 0 0 auto; }
@@ -238,7 +238,7 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
 .page-head h1 { margin: 0; font-size: clamp(2.15rem, 3.6vw, 3rem); }
 .page-head .lede { color: var(--muted); margin: 8px 0 0; max-width: 64ch; font-size: 1rem; }
 .eyebrow {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em;
   text-transform: uppercase; color: var(--accent-strong);
   display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
   padding-bottom: 5px;
@@ -309,7 +309,9 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
 .chip-button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent); }
 [data-theme="dark"] .chip-button[aria-pressed="true"] { color: var(--accent); }
 
-.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+/* min-width: 0 lets a field shrink inside a flex row; otherwise its widest
+   control (a select is as wide as its longest option) sets the row's width. */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
 .field > label { font-weight: 650; font-size: 0.9rem; }
 .field .hint { font-size: 0.8rem; color: var(--muted); }
 .input, .select, .textarea {
@@ -320,6 +322,9 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
   padding: 9px 12px;
   caret-color: var(--accent);
 }
+/* A select sizes itself to its widest option; on a 320px phone that pushed
+   Settings past the edge of the screen. The full text still shows in the list. */
+.select { max-width: 100%; }
 .textarea { min-height: 90px; resize: vertical; }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline-offset: 0; }
 
@@ -339,7 +344,7 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
 .codeblock .code-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .codeblock .code-caption { font-family: var(--font-sans); color: var(--muted); font-size: 0.8rem; font-weight: 600; }
 .codeblock .code-lang {
-  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--accent-strong); background: var(--accent-soft);
   border-radius: 5px; padding: 1px 8px; flex: 0 0 auto;
@@ -405,7 +410,7 @@ html:has(.sidebar-drawer[open], .onboard-card[open]) { overflow: hidden; }
 .tab:hover { color: var(--ink); }
 
 table.data { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-table.data th { text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border-strong); }
+table.data th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border-strong); }
 table.data td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.data tbody tr { transition: background 0.1s ease; }
 table.data tbody tr:hover { background: var(--bg-hover); }
@@ -498,7 +503,7 @@ table.data tr:last-child td { border-bottom: none; }
   display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
 }
 .flashface.back { transform: rotateY(180deg); border-color: var(--accent); }
-.flashface .face-kind { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.flashface .face-kind { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
 .flashface .face-text { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
 .flashface .face-hint { margin-top: auto; color: var(--muted); font-size: 0.8rem; }
 .rating-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
@@ -535,7 +540,7 @@ table.data tr:last-child td { border-bottom: none; }
 }
 .diagram-node:hover { border-color: var(--accent); }
 .diagram-node[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.diagram-node .node-sub { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+.diagram-node .node-sub { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
 .diagram-arrow {
   align-self: center; color: var(--muted);
   padding: 0 8px; font-size: 1.1rem; flex: 0 0 auto;
@@ -689,6 +694,17 @@ table.data tr:last-child td { border-bottom: none; }
   border-radius: 50%; border: 2px solid #b9e7dd; background: #b1ebdb; color: #185a57;
   box-shadow: 0 0 0 5px #17358e, 0 9px 18px #10266c8c; transform: translate(70%, 99%) rotate(-10deg);
 }
+/* The drawn sheets settle onto the page when the dashboard lands: decoration
+   only (the art is aria-hidden), transform and opacity only, and the global
+   reduced-motion block removes it. `translate` and `scale` animate as their
+   own properties, so each sheet's resting transform is left untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sheet { animation: hero-sheet-in 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
+  .hero-sheet-back { animation-delay: 60ms; }
+  .hero-stamp { animation: hero-stamp-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both; }
+}
+@keyframes hero-sheet-in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hero-stamp-in { from { opacity: 0; scale: 0.55; } to { opacity: 1; scale: 1; } }
 
 .dashboard-activity {
   display: flex; flex-direction: column; justify-content: space-between;
@@ -709,7 +725,7 @@ table.data tr:last-child td { border-bottom: none; }
   display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
   padding: 0; margin: 9px 0 0; list-style: none;
 }
-.dashboard-days li { display: grid; justify-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+.dashboard-days li { display: grid; justify-items: center; gap: 5px; font-size: 0.75rem; color: var(--muted); }
 .dashboard-day-mark {
   display: grid; place-items: center; width: 100%; max-width: 32px; aspect-ratio: 1;
   border-radius: 6px; background: var(--bg-inset); border: 1px solid var(--border);
@@ -754,7 +770,7 @@ table.data tr:last-child td { border-bottom: none; }
 }
 .module-card-header p { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
 .module-card-header p span { text-transform: capitalize; }
-.module-card-header .chip { padding: 0 7px; margin-top: 2px; font-size: 0.69rem; }
+.module-card-header .chip { padding: 1px 8px; margin-top: 2px; font-size: 0.75rem; }
 .module-card h2 { margin: 0 0 7px; font-size: 1.54rem; text-wrap: pretty; }
 .module-summary { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
 .module-facts {
@@ -947,6 +963,26 @@ table.data tr:last-child td { border-bottom: none; }
 
 @media (max-width: 560px) {
   .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- Touch targets --------------------------------------------------------
+   A link set inside a sentence is exempt from the 44px rule, but on a phone a
+   17px-tall link is still a mis-tap waiting to happen. Padding extends the hit
+   area without moving the text. It stays small where links sit on consecutive
+   lines (a longer reach there lets the link below take taps meant for the one
+   above) and grows where a link has a line to itself. */
+@media (pointer: coarse) {
+  main a:not([class]),
+  main a.small { padding-block: 4px; }
+  /* Prefixed with `main` so these outrank the general rule above. The negative
+     margin cancels the side padding, so the text does not shift. */
+  main .crumbs a,
+  main .empty a,
+  main .card.pad-sm .small a,
+  main a.title-link { padding: 14px 3px; margin-inline: -3px; }
+  .btn-sm, .chip-button, .rangelab-step, .topbar-brand, .study-goal { min-height: 44px; }
+  .chip-button, .rangelab-step { min-width: 44px; }
+  .select, .input { min-height: 44px; }
 }
 
 @media print {

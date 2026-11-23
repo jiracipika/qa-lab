@@ -270,7 +270,7 @@ export function Dashboard() {
             </ul>
           )}
           <p className="small muted" style={{ margin: "8px 0 0" }}>
-            <Link to="/tools">All notes, bookmarks and tools</Link>
+            <Link className="title-link" to="/tools">All notes, bookmarks and tools</Link>
           </p>
         </div>
       </section>
