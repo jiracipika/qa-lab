@@ -1,0 +1,22 @@
+{
+  "name": "qabrew-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test unit.test.ts",
+    "qa:demo": "node run.ts fixed",
+    "qa:demo:broken": "node run.ts broken",
+    "qa:retest": "node run.ts retest",
+    "qa:report": "node report.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
